@@ -1,6 +1,6 @@
-from src.prompts.resume_prompt import build_resume_analysis_prompt
+from src.prompts.prompt_manager import build_resume_analysis_prompt
 from src.services.openai_service import OpenAIService
-from src.parsers.response_parser import ResponseParser
+from src.parser.response_parser import ResponseParser
 
 
 class ResumeAnalyzer:
