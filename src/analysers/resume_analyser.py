@@ -12,12 +12,12 @@ class ResumeAnalyzer:
 
     def analyze(self, resume_text: str):
 
-        prompt = build_resume_analysis_prompt(
+        system_prompt,user_prompt = build_resume_analysis_prompt(
             resume_text
         )
 
         response = self.ai_service.analyze_resume(
-            prompt
+            user_prompt
         )
 
         result = self.parser.extract_text(
