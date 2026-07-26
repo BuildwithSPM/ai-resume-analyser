@@ -36,7 +36,7 @@ def main():
     ai_service = ReliableOpenAIService()
     result = ai_service.generate(prompt)
 
-    print(result)
+    print(result.output_text)
 
 if __name__ == "__main__":
     main()
