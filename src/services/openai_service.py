@@ -1,7 +1,7 @@
 from openai import OpenAI
 
-from src.config.settings import MODEL_NAME
-from src.utils.logger import logger
+from config.settings import MODEL_NAME
+from utils.logger import logger
 
 
 class OpenAIService:
