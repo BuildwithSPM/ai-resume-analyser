@@ -19,9 +19,9 @@ class ReliableOpenAIService:
         self.cache_service = CacheService()
 
     def generate(self, prompt):
-        chached_response = self.cache_service.load(prompt)
-        if chached_response is not None:
-            return chached_response
+        cached_response = self.cache_service.load(prompt)
+        if cached_response is not None:
+            return cached_response
         
         retries = 0
         backoff = INITIAL_BACKOFF_SECONDS
