@@ -23,10 +23,18 @@ class CacheService:
         # Generate a unique cache
         #  key based on the prompt and cache version
         cache_input = self.cache_version + prompt
-        cache_input =cache_input.encode('utf-8')
+        cache_input = cache_input.encode('utf-8')
         hash_object = hashlib.sha256(cache_input)
         return f"{hash_object.hexdigest()}"
-    
+
+    def get_cache_file(self, key: str) -> Path:
+        return self.cache_directory / f"{key}{self.cache_file_extension}"
+
+    def generate_cache_file(self, key: str) -> Path:
+        cache_file = self.get_cache_file(key)
+        cache_file.parent.mkdir(parents=True, exist_ok=True)
+        return cache_file
+
     def load(
             self,prompt:str,
             ):
@@ -48,8 +56,8 @@ class CacheService:
         if not self.cache_enabled:
             return
         key = self.generate_cache_key(prompt)
-        cahce_file = self.generate_cache_file(key)
-        with cahce_file.open("w",encoding="utf-8") as file:
+        cache_file = self.generate_cache_file(key)
+        with cache_file.open("w",encoding="utf-8") as file:
             json.dump(response,file,ensure_ascii=False,indent=4)
         
 #print(hashlib.sha256(b"hello").hexdigest())

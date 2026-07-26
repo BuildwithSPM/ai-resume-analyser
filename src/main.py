@@ -34,7 +34,7 @@ def main():
     print("Analyzing")
 
     ai_service = ReliableOpenAIService()
-    #result = ai_service.generate(prompt)
+    result = ai_service.generate(prompt)
 
     print(result)
 
