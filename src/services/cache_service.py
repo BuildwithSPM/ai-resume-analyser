@@ -26,6 +26,32 @@ class CacheService:
         cache_input =cache_input.encode('utf-8')
         hash_object = hashlib.sha256(cache_input)
         return f"{hash_object.hexdigest()}"
+    
+    def load(
+            self,prompt:str,
+            ):
+        if not self.cache_enabled:
+            return None
+        key = self.generate_cache_key(prompt)
+        cache_file = self.get_cache_file(key)
+        if not cache_file.exists():
+            return None
+
+        try:
+            with cache_file.open("r",encoding="utf-8") as file:
+                return json.load(file)
+        except json.JSONDecodeError:
+            cache_file.unlink(missing_ok=True)  # Remove corrupted cache file
+            return None
+
+    def save(self, prompt:str, response:dict)->None:
+        if not self.cache_enabled:
+            return
+        key = self.generate_cache_key(prompt)
+        cahce_file = self.generate_cache_file(key)
+        with cahce_file.open("w",encoding="utf-8") as file:
+            json.dump(response,file,ensure_ascii=False,indent=4)
+        
 #print(hashlib.sha256(b"hello").hexdigest())
 '''data = {
     "name": 'siva'

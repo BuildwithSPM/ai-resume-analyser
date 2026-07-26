@@ -1,27 +1,19 @@
 #from src.analysers.resume_analyser import ResumeAnalyzer
-from config import cache
 from services.cache_service import CacheService
-from utils.prompt_loader import load_prompt
+#from utils.prompt_loader import load_prompt
 from utils.prompt_renderer import render_prompt
 from utils.prompt_builder import build_prompt
-from pathlib import Path
 #from config.cache import CACHE_DIRECTORY, CACHE_ENABLED
 from services.cache_service import CacheService
+from services.reliable_openai_service import ReliableOpenAIService
 
 def main():
     #analyzer = ResumeAnalyzer()
 
 
 
-    cache = CacheService()
-
-    key = cache.generate_cache_key(
-        "Analyse Resume"
-    )
-
-    print(key)
-
-    '''print("=" * 60)
+    
+    print("=" * 60)
     print("AI Resume Analyzer")
     print("=" * 60)
 
@@ -36,15 +28,15 @@ def main():
             "resume_text": resume
         }
     )
-    print(prompt)'''
+    print(prompt)
 
     
-    #print("Analyzing")
+    print("Analyzing")
 
+    ai_service = ReliableOpenAIService()
+    result = ai_service.generate(prompt)
 
-    #result = analyzer.analyze(resume)
-
-    #print(result)
+    print(result)
 
 if __name__ == "__main__":
     main()
