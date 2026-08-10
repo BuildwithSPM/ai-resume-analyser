@@ -1,6 +1,6 @@
 from openai import OpenAI
 
-from config.settings import MODEL_NAME
+from config.settings import ai
 from utils.logger import logger
 
 
@@ -18,7 +18,10 @@ class OpenAIService:
             logger.info("Sending request to OpenAI")
 
             response = self.client.responses.create(
-                model=MODEL_NAME,
+                model=ai.model,
+                temperature=ai.temperature,
+                top_p=ai.top_p,
+                max_output_tokens=ai.max_output_tokens,
                 input=prompt
             )
 

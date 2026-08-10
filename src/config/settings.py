@@ -9,12 +9,25 @@ from config.app_config import AppConfig
 # This allows configuration values to be provided from a .env file.
 load_dotenv()
 
-OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")  # OpenAI API key for authentication
+from security.secret_manager import (
+    secret_manager,
+)
+
+api_key = secret_manager.get_secret(
+    "OPENAI_API_KEY"
+)
+#OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")  # OpenAI API key for authentication
 
 MODEL_NAME = os.getenv(
     "OPENAI_MODEL",
     "gpt-5.5"
 )  # model name used when calling the AI provider
+
+embedding_model = os.getenv(
+    "OPENAI_EMBEDDING_MODEL",
+    "text-embedding-3-small"
+)  # model used for embedding requests
+
 
 def to_bool(value: str) -> bool:
     """Convert a string to a boolean.
