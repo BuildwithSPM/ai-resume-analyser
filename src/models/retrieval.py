@@ -12,3 +12,9 @@ class DocumentChunk:
     chunk_id: str
     content: str
     metadata: Mapping[str, Any]
+
+@dataclass(frozen=True)
+class RetrievalResult:
+    content: str
+    score: float
+    metadata: Mapping[str, Any]
